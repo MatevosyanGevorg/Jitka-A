@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jitka Anlaufova · каркасы портфолио</title>
+  <link rel="stylesheet" href="board.css">
+  <style>
+    .map { flex-wrap: wrap; }
+    .sample { position:relative; height:116px; }
+    .tall { height:235px; }
+    .stack + .stack { margin-top:14px; }
+    @media(max-width:600px){ body{padding:24px 15px 60px} .map{gap:6px} }
+  </style>
+</head>
+<body>
+  <h1>Jitka Anlaufova — каркасы портфолио</h1>
+  <p class="sub">Структура сайта художницы. Движение первого экрана опирается на Cosmos, содержание подборки — на работы автора в Saatchi Art.</p>
+  <div class="princ"><span>Картины на первом экране</span><span>Одна подборка в двух представлениях</span><span>Оригинал доступен из просмотра</span></div>
+  <div class="legend">
+    <div><span class="dot" style="background:var(--f1)">1</span>Рассмотреть картину</div>
+    <div><span class="dot" style="background:var(--f2)">2</span>Познакомиться с художницей</div>
+  </div>
+  <div class="map"><span class="node">Первый экран</span><span class="arr">→</span><span class="node">Работы</span><span class="arr">→</span><span class="node">Просмотр</span><span class="arr">↗</span><span class="node">Saatchi Art</span></div>
+  <section>
+    <h2>От первого впечатления к одной работе</h2>
+    <p>Картины в движении знакомят с подборкой. В галерее можно выбирать по изображению или названию.</p>
+    <div class="row">
+      <div class="cell"><div class="phone">
+        <div class="flows"><span class="dot" style="background:var(--f1)">1</span><span class="dot" style="background:var(--f2)">2</span></div>
+        <div class="stack"><div class="small">Works　 About</div><div class="sample"><div class="work"><span class="wlabel">Движущиеся работы</span></div></div></div>
+        <div class="center"><b>Jitka Anlaufova</b><div class="btn pr">Explore works</div></div>
+        <div class="stack"><div class="sample"><div class="work"><span class="wlabel">Работы на переднем плане</span></div></div><div class="btn ghost">Pause motion</div></div>
+      </div><div class="cap"><div class="t">Intro · Первый экран</div><div class="d">Имя, работы, переход к галерее и управление движением.</div></div></div>
+      <div class="cell"><div class="phone">
+        <div class="flows"><span class="dot" style="background:var(--f1)">1</span></div>
+        <div class="stack"><b>Selected works</b><div class="seg2"><div class="on">Gallery</div><div>Index</div></div>
+          <div class="sample"><div class="work"><span class="wlabel">Картина</span></div></div><div class="txt" style="width:58%"></div>
+          <div class="sample"><div class="work"><span class="wlabel">Следующая картина</span></div></div><div class="txt" style="width:72%"></div>
+        </div>
+      </div><div class="cap"><div class="t">Works · Сетка</div><div class="d">Превью и подпись ведут к просмотру одной картины.</div></div></div>
+      <div class="cell"><div class="phone">
+        <div class="flows"><span class="dot" style="background:var(--f1)">1</span></div>
+        <div class="stack"><b>Selected works</b><div class="seg2"><div>Gallery</div><div class="on">Index</div></div>
+          <div class="conn"><div class="avatar"></div><div class="txt" style="width:65%"></div></div>
+          <div class="conn"><div class="avatar"></div><div class="txt" style="width:50%"></div></div>
+          <div class="conn"><div class="avatar"></div><div class="txt" style="width:58%"></div></div>
+          <div class="conn"><div class="avatar"></div><div class="txt" style="width:68%"></div></div>
+        </div>
+      </div><div class="cap"><div class="t">Works · Список</div><div class="d">Те же картины в компактном порядке. Каждая строка открывает работу.</div></div></div>
+      <div class="cell"><div class="phone">
+        <div class="flows"><span class="dot" style="background:var(--f1)">1</span></div>
+        <div class="stack"><div class="small">Close ×</div><div class="sample tall"><div class="work"><span class="wlabel">Полотно целиком</span></div></div>
+          <div class="bar" style="width:70%"></div><div class="txt" style="width:55%"></div><div class="txt" style="width:43%"></div>
+          <div class="btn ghost">View on Saatchi Art ↗</div><div class="seg2"><div>← Previous</div><div>Next →</div></div>
+        </div>
+      </div><div class="cap"><div class="t">Detail · Просмотр работы</div><div class="d">Название и доступные сведения находятся рядом с картиной. Соседние работы открываются в том же окне.</div></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>Прочитать о художнице</h2>
+    <p>Биография доступна напрямую из навигации и при последовательной прокрутке после галереи.</p>
+    <div class="row"><div class="cell"><div class="phone">
+      <div class="flows"><span class="dot" style="background:var(--f2)">2</span></div>
+      <div class="stack"><div class="sample"><div class="work"><span class="wlabel">Йитка за работой</span></div></div><div class="small">Galerie XXL ↗</div><b>The artist</b><div class="txt"></div><div class="txt"></div><div class="txt" style="width:65%"></div>
+        <div class="hr"></div><b>26 Artists in 2026</b><div class="txt"></div><div class="txt" style="width:48%"></div><div class="btn ghost">Saatchi Art guide ↗</div>
+        <div class="hr"></div><div class="btn pr">Artist profile ↗</div>
+      </div>
+    </div><div class="cap"><div class="t">Artist · Биография</div><div class="d">Зритель читает об авторе, открывает профиль художницы или кураторский гид.</div></div></div></div>
+  </section>
+  <section><h2>Состояния просмотра</h2><p>При остановленной анимации композиция остаётся на экране. Отдельные сведения о картине показываются, когда они указаны в источнике. Если изображение недоступно, зритель по-прежнему может прочитать название и перейти к оригиналу.</p></section>
+</body>
+</html>
