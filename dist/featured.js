@@ -62,41 +62,22 @@
   const stage = element('div', 'featured-stage');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const heading = section.querySelector('#featured-heading');
-  const header = element('div', 'featured-heading');
-  const control = element('button', 'featured-playback');
-  control.type = 'button';
-  const controlLabel = element('span', 'featured-playback-label');
-  const controlIcon = element('span', 'featured-playback-icon');
-  controlIcon.setAttribute('aria-hidden', 'true');
-  controlIcon.innerHTML = '<svg class="icon"><use href="#i-pause"></use></svg>';
-  control.append(controlLabel, controlIcon);
-  heading.before(header);
-  header.append(heading, control);
-  control.hidden = groups.length < 2;
+  const viewer = document.querySelector('#viewer');
 
   let current = -1;
-  let playing = !reducedMotion.matches && finePointer.matches;
   let onScreen = false;
   let hovered = false;
   let timer;
 
   function schedule(delay = 3000) {
     window.clearTimeout(timer);
-    if (!playing || groups.length < 2 || !onScreen || document.hidden || hovered || body.contains(document.activeElement)) return;
+    if (groups.length < 2 || !onScreen || document.hidden || !finePointer.matches || reducedMotion.matches) return;
+    if (hovered || body.contains(document.activeElement) || viewer?.open) return;
     timer = window.setTimeout(() => {
+      if (viewer?.open) return;
       activate((current + 1) % groups.length);
       schedule();
     }, delay);
-  }
-
-  function setPlaying(value) {
-    playing = value;
-    const label = value ? 'Pause preview' : 'Play preview';
-    controlLabel.textContent = label;
-    control.setAttribute('aria-label', label);
-    controlIcon.querySelector('use').setAttribute('href', value ? '#i-pause' : '#i-play');
-    schedule();
   }
 
   function activate(index) {
@@ -134,10 +115,7 @@
       if (event.pointerType === 'mouse' && finePointer.matches) activate(i);
     });
     tab.addEventListener('focus', () => activate(i));
-    tab.addEventListener('click', () => {
-      activate(i);
-      setPlaying(false);
-    });
+    tab.addEventListener('click', () => activate(i));
     tab.addEventListener('keydown', event => {
       let next;
       if (event.key === 'ArrowDown') next = (i + 1) % groups.length;
@@ -179,12 +157,6 @@
   body.append(list, stage);
   activate(0);
   section.hidden = false;
-  setPlaying(playing);
-  control.addEventListener('click', () => setPlaying(!playing));
-  stage.addEventListener('click', event => {
-    // Keep the opening work available for focus when its viewer closes.
-    if (event.target.closest('.featured-art')) setPlaying(false);
-  });
   body.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') { hovered = true; schedule(); }
   });
@@ -192,7 +164,9 @@
   body.addEventListener('focusin', () => window.clearTimeout(timer));
   body.addEventListener('focusout', () => queueMicrotask(() => schedule(5500)));
   document.addEventListener('visibilitychange', () => schedule());
-  reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches && finePointer.matches));
+  reducedMotion.addEventListener('change', () => schedule());
+  finePointer.addEventListener('change', () => schedule());
+  viewer?.addEventListener('close', () => schedule(5500));
   const observer = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting && entry.intersectionRatio >= .15;
     schedule();

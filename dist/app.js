@@ -222,19 +222,7 @@
     shuffle.hidden = true;
   }
 
-  const control = document.querySelector('.motion-control');
   if (works.length && typeof window.mountArtOrbit === 'function') {
-    const orbit = window.mountArtOrbit(document.querySelector('.orbit-stage'), works);
-    const syncMotion = () => {
-      const label = orbit.paused ? 'Play motion' : 'Pause motion';
-      control.setAttribute('aria-label', label);
-      control.querySelector('.motion-label').textContent = label;
-      control.querySelector('use').setAttribute('href', orbit.paused ? '#i-play' : '#i-pause');
-    };
-    control.addEventListener('click', () => { orbit.setPaused(!orbit.paused); syncMotion(); });
-    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncMotion);
-    syncMotion();
-  } else {
-    control.hidden = true;
+    window.mountArtOrbit(document.querySelector('.orbit-stage'), works);
   }
 })();
