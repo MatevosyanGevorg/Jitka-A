@@ -1,0 +1,36 @@
+/* The orbit sits below the interactive title and never intercepts a gesture. */
+.orbit-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout paint;
+  mask-image: radial-gradient(ellipse 29% 31% at 50% 50%, transparent 58%, rgb(0 0 0 / 40%) 82%, #000 122%);
+}
+
+@media (max-width: 649px) {
+  .orbit-stage {
+    mask-image: radial-gradient(ellipse 59% 26% at 50% 50%, transparent 68%, rgb(0 0 0 / 32%) 90%, #000 134%);
+  }
+}
+
+.orbit-print {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  display: block;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+  backface-visibility: hidden;
+  box-shadow: 0 2px 4px rgb(38 32 24 / 7%), 0 10px 25px -10px rgb(38 32 24 / 16%);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-print {
+    will-change: auto;
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Arthur Harutyunov — Selected Works</title>
+  <meta name="description" content="Paintings and digital works by Arthur Harutyunov, a Yerevan-based artist working in geometric abstraction and Suprematism.">
+  <meta property="og:title" content="Arthur Harutyunov — Selected Works">
+  <meta property="og:description" content="Paintings and digital works by Arthur Harutyunov in Yerevan, Armenia.">
+  <meta property="og:image" content="https://arthur-harutyunov-portfolio.politehawthorn16.chatgpt.site/assets/art/the-beach.webp">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero.css">
+  <script defer src="artworks.js"></script>
+  <script defer src="hero.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5m-9.5 0h9.5V16"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+    <symbol id="i-index" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-asterisk" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8m0-19.8L6.1 25.9" stroke-width="3"/></symbol>
+  </svg>
+  <a class="skip" href="#works">Skip to selected works</a>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Arthur Harutyunov, home"><img src="assets/mark.svg" alt="" width="40" height="32"><span>Arthur H.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+      <a class="external-nav" href="https://www.saatchiart.com/artarthur" target="_blank" rel="noopener">Saatchi Art <svg class="icon"><use href="#i-external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="artist-name">
+      <div class="orbit-stage" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow hero-place">Painter <span aria-hidden="true">/</span> Yerevan, Armenia</p>
+        <h1 id="artist-name"><span>Arthur</span> <em>Harutyunov</em></h1>
+        <a class="primary-action" href="#works">Explore works <svg class="icon"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="hero-foot">
+        <a class="recognition" href="https://cms.saatchiart.com/stories/26artists" target="_blank" rel="noopener">
+          <svg class="icon accolade"><use href="#i-asterisk"/></svg>
+          <span><small>Saatchi Art selection</small><strong>26 Artists in 2026 <svg class="icon"><use href="#i-external"/></svg></strong></span>
+        </a>
+        <button class="motion-control" type="button" aria-label="Pause motion"><span class="motion-label">Pause motion</span><span class="round"><svg class="icon"><use href="#i-pause"/></svg></span></button>
+      </div>
+    </section>
+
+    <section class="works section-pad" id="works" aria-labelledby="works-heading">
+      <div class="archive-head">
+        <h2 id="works-heading">Selected <em>works</em><sup class="work-count" aria-label="Number of works"></sup></h2>
+        <div class="view-controls" aria-label="Artwork display" role="group">
+          <button type="button" data-view="gallery" aria-pressed="true"><svg class="icon"><use href="#i-grid"/></svg>Gallery</button>
+          <button type="button" data-view="index" aria-pressed="false"><svg class="icon"><use href="#i-index"/></svg>Index</button>
+        </div>
+      </div>
+      <div class="collection" id="collection" data-mode="gallery"></div>
+      <noscript><p>Explore the collection on <a href="https://www.saatchiart.com/account/artworks/417377">the artist’s Saatchi Art page</a>.</p></noscript>
+    </section>
+
+    <section class="about section-pad" id="about" aria-labelledby="about-heading">
+      <figure class="about-image"><img id="about-image" src="assets/installation.webp" width="770" height="770" alt="Three framed organic abstractions hang above a visitor seated on a bench." loading="lazy"><figcaption>Gallery visualisation from the artist’s Saatchi Art profile.</figcaption></figure>
+      <div class="about-copy">
+        <div class="bio-heading"><img src="assets/arthur-harutyunov.jpg" width="66" height="66" alt="Portrait of Arthur Harutyunov" loading="lazy"><h2 id="about-heading">The <em>artist</em></h2></div>
+        <p class="lead">Arthur Harutyunov sees geometry in the people he meets and the streets of Yerevan.</p>
+        <p>He translates those encounters into colour, line and form through geometric abstraction and Suprematism. After studying at the Tbilisi Art School, he earned his master’s degree at the Yerevan State Academy of Fine Arts in 2014. The following year, he exhibited at the National Gallery of Armenia.</p>
+        <div class="bio-feature">
+          <span class="eyebrow">Recognition</span>
+          <a href="https://cms.saatchiart.com/stories/26artists" target="_blank" rel="noopener">26 Artists in 2026 <svg class="icon"><use href="#i-external"/></svg></a>
+          <span>Saatchi Art curator selection</span>
+        </div>
+        <a class="text-link" href="https://www.saatchiart.com/artarthur" target="_blank" rel="noopener">Artist profile on Saatchi Art <svg class="icon"><use href="#i-external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="wordmark" href="#home" aria-label="Arthur Harutyunov, back to top"><img src="assets/mark.svg" alt="" width="34" height="30"><span>Arthur H.</span></a>
+    <span>Artworks © Arthur Harutyunov</span>
+    <a class="top-link" href="#home">Back to top <svg class="icon"><use href="#i-down"/></svg></a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="detail-title">
+    <div class="viewer-shell">
+      <div class="viewer-bar"><span class="eyebrow">Selected works</span><button class="circle-button" id="close-viewer" type="button" aria-label="Close artwork"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="viewer-stage"><img id="detail-image" alt=""></div>
+      <div class="viewer-bottom" aria-live="polite" aria-atomic="true">
+        <div class="viewer-caption"><h2 id="detail-title"></h2><p id="detail-meta"></p><a class="text-link" id="detail-source" target="_blank" rel="noopener">View on Saatchi Art <svg class="icon"><use href="#i-external"/></svg></a></div>
+        <div class="viewer-pagination"><button class="circle-button" id="previous" type="button" aria-label="Previous artwork"><svg class="icon"><use href="#i-prev"/></svg></button><span id="detail-position"></span><button class="circle-button" id="next" type="button" aria-label="Next artwork"><svg class="icon"><use href="#i-next"/></svg></button></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
