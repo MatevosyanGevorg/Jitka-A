@@ -13,6 +13,13 @@
     scaleBySlot: [1.06, 0.62, 0.86, 0.58, 1.07, 0.75, 0.55, 0.97, 0.70, 0.83],
     angleBySlot: [-4, 2, -5, 4, -2, 3, -1, 4, -3, 5],
   };
+  // Scroll response measured in the Cosmos hero. Cap the peak for our larger paintings.
+  const scrollMotion = {
+    trackingSeconds: 0.022,
+    glideSeconds: 0.227,
+    addedSpeedAt1000pxPerSecond: 8,
+    maxAddedSpeed: 12,
+  };
 
   const clamp = (value, low, high) => Math.min(high, Math.max(value, low));
   const fract = value => value - Math.floor(value);
@@ -64,16 +71,16 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let paused = reducedMotion.matches;
     let visible = true;
-    let particles = [];
-    let waitingWorks = [];
+    const particles = [];
+    const waitingWorks = [...works];
     let path;
     let frame = 0;
     let lastTime = 0;
     let elapsed = 0;
     let progress = 0;
     let scrollVelocity = 0;
+    let glideVelocity = 0;
     let scrollPosition = window.scrollY;
-    let scrollTime = 0;
     let baseSize = 0;
 
     function paint() {
@@ -137,22 +144,25 @@
         : Math.min(width * 0.18, height * 0.265, 270);
 
       if (particles.length !== count) {
-        for (const item of particles) {
+        // Keep the queue when the device rotates or the window crosses a breakpoint.
+        for (const item of particles.splice(count)) {
           item.image.onload = null;
           item.image.remove();
+          waitingWorks.push(item.work);
         }
-        waitingWorks = works.slice(count);
-        particles = works.slice(0, count).map((work, index) => {
+        for (const item of particles) item.lastPhase = -1;
+        while (particles.length < count) {
+          const index = particles.length;
           const image = document.createElement('img');
           image.className = 'orbit-print';
           image.alt = '';
           image.draggable = false;
           image.decoding = 'async';
           const item = {image, lastPhase: -1};
-          changeWork(item, work, index);
+          changeWork(item, waitingWorks.shift(), index);
           stage.appendChild(image);
-          return item;
-        });
+          particles.push(item);
+        }
       }
       particles.forEach((item, index) => sizeItem(item, index, baseSize));
       paint();
@@ -160,13 +170,21 @@
 
     function tick(now) {
       frame = 0;
-      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.075) : 0;
+      const frameSeconds = lastTime ? (now - lastTime) / 1000 : 0;
+      const dt = Math.min(frameSeconds, 0.075);
       lastTime = now;
       elapsed += dt;
+      const currentY = window.scrollY;
+      const input = frameSeconds > 0 ? Math.abs(currentY - scrollPosition) / frameSeconds : 0;
+      scrollPosition = currentY;
+      // Sample native scrolling once per frame, for wheels, keys, touch and inertial flings.
+      scrollVelocity += (input - scrollVelocity) * -Math.expm1(-dt / scrollMotion.trackingSeconds);
+      glideVelocity += (scrollVelocity - glideVelocity) * -Math.expm1(-dt / scrollMotion.glideSeconds);
+      const boost = Math.min(scrollMotion.maxAddedSpeed,
+        glideVelocity * scrollMotion.addedSpeedAt1000pxPerSecond / 1000);
       const intro = Math.max(0, 1 - elapsed / composition.openingSeconds);
-      const rate = (1 + intro * intro * 1.35 + scrollVelocity) / composition.passageSeconds;
+      const rate = (1 + intro * intro * 1.35 + boost) / composition.passageSeconds;
       progress = fract(progress + rate * dt);
-      scrollVelocity *= Math.exp(-dt / 0.23);
       paint();
       frame = window.requestAnimationFrame(tick);
     }
@@ -176,20 +194,11 @@
       frame = 0;
       lastTime = 0;
       scrollVelocity = 0;
+      glideVelocity = 0;
       scrollPosition = window.scrollY;
       if (visible && !paused && !document.hidden && particles.length) {
         frame = window.requestAnimationFrame(tick);
       }
-    }
-
-    function onScroll() {
-      const current = window.scrollY;
-      const now = performance.now();
-      const delta = Math.abs(current - scrollPosition);
-      const dt = Math.max(16, now - scrollTime);
-      if (frame) scrollVelocity = Math.max(scrollVelocity, clamp(delta / dt, 0, 2));
-      scrollPosition = current;
-      scrollTime = now;
     }
 
     function setPaused(value) {
@@ -204,7 +213,6 @@
       refresh();
     });
     visibilityObserver.observe(stage);
-    window.addEventListener('scroll', onScroll, {passive: true});
     document.addEventListener('visibilitychange', refresh);
     reducedMotion.addEventListener('change', changePreference);
     resize();
@@ -217,7 +225,6 @@
         window.cancelAnimationFrame(frame);
         sizeObserver.disconnect();
         visibilityObserver.disconnect();
-        window.removeEventListener('scroll', onScroll);
         document.removeEventListener('visibilitychange', refresh);
         reducedMotion.removeEventListener('change', changePreference);
         for (const item of particles) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f2">
   <title>Jitka Anlaufova — Selected Works</title>
-  <meta name="description" content="Selected paintings by Jitka Anlaufova, a Prague-based artist who finds the starting point for her abstractions in flowers, plants and landscapes.">
+  <meta name="description" content="Explore 100 works by Prague-based painter Jitka Anlaufova, from translucent orchids in ink and watercolour to abstract landscapes on canvas.">
   <meta property="og:title" content="Jitka Anlaufova — Selected Works">
   <meta property="og:description" content="Flowers, landscapes and abstract paintings by Jitka Anlaufova in Prague, Czech Republic.">
   <meta property="og:image" content="https://jitka-anlaufova-portfolio.politehawthorn16.chatgpt.site/assets/art/orchid.webp">
@@ -13,8 +13,10 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="featured.css">
   <script defer src="artworks.js"></script>
   <script defer src="hero.js"></script>
+  <script defer src="featured.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -29,6 +31,8 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-asterisk" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8m0-19.8L6.1 25.9" stroke-width="3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 6 12 10 12h5m-3-3 3 3-3 3M3 18h3c1.8 0 3.2-2 4.7-5m2.7-5c.9-1.2 1.7-2 2.6-2h5m-3-3 3 3-3 3"/></symbol>
   </svg>
   <a class="skip" href="#works">Skip to selected works</a>
   <header class="topbar">
@@ -56,6 +60,11 @@
       </div>
     </section>
 
+    <section id="featured" class="featured" aria-labelledby="featured-heading" hidden>
+      <h2 id="featured-heading">Motifs in <em>focus</em></h2>
+      <div class="featured-body"></div>
+    </section>
+
     <section class="works section-pad" id="works" aria-labelledby="works-heading">
       <div class="archive-head">
         <h2 id="works-heading">Selected <em>works</em><sup class="work-count" aria-label="Number of works"></sup></h2>
@@ -64,7 +73,23 @@
           <button type="button" data-view="index" aria-pressed="false"><svg class="icon"><use href="#i-index"/></svg>Index</button>
         </div>
       </div>
+      <div class="archive-tools">
+        <label class="work-search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="work-search" type="search" placeholder="Search by title, year or medium" aria-label="Search paintings by title, year or medium" aria-controls="collection" autocomplete="off">
+        </label>
+        <span class="result-count" id="result-count" role="status"></span>
+      </div>
       <div class="collection" id="collection" data-mode="gallery"></div>
+      <div class="empty-results" hidden>
+        <p>No works match your search.</p>
+        <button type="button" class="text-link" id="clear-search">Show all works</button>
+      </div>
+      <nav class="archive-pages" aria-label="Gallery pages" hidden>
+        <button class="circle-button" id="page-previous" type="button" aria-label="Previous gallery page"><svg class="icon"><use href="#i-prev"/></svg></button>
+        <label>Page <select id="page-select" aria-label="Gallery page"></select> <span id="page-total"></span></label>
+        <button class="circle-button" id="page-next" type="button" aria-label="Next gallery page"><svg class="icon"><use href="#i-next"/></svg></button>
+      </nav>
       <noscript><p>Explore the collection on <a href="https://www.saatchiart.com/account/artworks/21590">the artist’s Saatchi Art page</a>.</p></noscript>
     </section>
 
@@ -83,10 +108,35 @@
       </div>
     </section>
   </main>
-  <footer>
-    <a class="wordmark" href="#home" aria-label="Jitka Anlaufova, back to top"><img src="assets/mark.svg" alt="" width="34" height="30"><span>Jitka A.</span></a>
-    <span>Artworks © Jitka Anlaufova</span>
-    <a class="top-link" href="#home">Back to top <svg class="icon"><use href="#i-down"/></svg></a>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-discover">
+        <h2>One more<br><em>painting?</em></h2>
+        <button type="button" class="primary-action" id="random-work"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Surprise me</button>
+      </div>
+      <nav class="footer-column" aria-label="Portfolio links">
+        <h3>Portfolio</h3>
+        <a href="#featured">Motifs in focus</a>
+        <a href="#works" id="all-works">All works</a>
+        <a href="#about">The artist</a>
+        <a href="https://www.saatchiart.com/anlaufova" target="_blank" rel="noopener">Saatchi Art <svg class="icon"><use href="#i-external"/></svg></a>
+      </nav>
+      <div class="footer-column footer-social" role="group" aria-label="Social buttons, decorative">
+        <h3>Social</h3>
+        <button type="button" disabled>Instagram</button>
+        <button type="button" disabled>Facebook</button>
+        <button type="button" disabled>Pinterest</button>
+      </div>
+      <button type="button" class="footer-print" aria-haspopup="dialog" hidden>
+        <span class="footer-print-mount"><img alt="" loading="lazy" width="170" height="135"></span>
+        <span class="footer-print-caption"></span>
+      </button>
+    </div>
+    <div class="footer-colophon">
+      <a class="wordmark" href="#home" aria-label="Jitka Anlaufova, back to top"><img src="assets/mark.svg" alt="" width="34" height="30"><span>Jitka A.</span></a>
+      <span>Artworks © Jitka Anlaufova</span>
+      <a class="top-link" href="#home">Back to top <svg class="icon"><use href="#i-down"/></svg></a>
+    </div>
   </footer>
 
   <dialog id="viewer" aria-labelledby="detail-title">
