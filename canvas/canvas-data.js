@@ -90,10 +90,15 @@
       id: "repository", nav: "Репозиторий", kicker: "Передача проекта", title: "Собрали проект в приватном репозитории Jitka A.",
       body: ["В GitHub собраны сайт со всеми репродукциями, рабочий канвас и материалы проектирования. В README есть команда для локального просмотра портфолио."],
       side: { title: "Исходный код", links: [{ url: "https://github.com/MatevosyanGevorg/Jitka-A", title: "Jitka A. на GitHub", note: "Приватный репозиторий" }] }
+    },
+    {
+      id: "cloudflare", nav: "Публикация", kicker: "25 ноября 2026", title: "Опубликовали портфолио на Cloudflare",
+      body: ["По публичной ссылке доступны все 100 картин. На компьютере можно найти работу по названию и открыть её в полном размере. На телефоне зритель может выбрать мотив и листать картины касанием."],
+      side: { title: "Портфолио", links: [{ url: "https://artbymate.cfto.workers.dev/", title: "Открыть опубликованный сайт", note: "artbymate.cfto.workers.dev" }] }
     }
   ];
   window.CANVAS = {
-    brand: "Anlaufova", subtitle: "Йитка · рабочий канвас портфолио", version: "8",
+    brand: "Anlaufova", subtitle: "Йитка · рабочий канвас портфолио", version: "9",
     tabs: [
       { id: "process", type: "process", title: "Путь проекта", heading: "Портфолио Йитки Анлауфовой", lead: "От референсов и проверки источников до галереи работ.", steps },
       { id: "art", type: "gallery", title: "Первая подборка", heading: "Первые 15 работ", lead: "С этих картин начиналось портфолио Йитки Анлауфовой.", groups: [
